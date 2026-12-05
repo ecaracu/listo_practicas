@@ -1,4 +1,4 @@
-from flask import abort, flash, redirect, render_template, url_for
+from flask import abort, flash, redirect, render_template, url_for, request
 from flask_login import current_user, login_required
 
 from app.features.tasks import services, tasks_bp
@@ -19,7 +19,14 @@ def index():
 def count():
     tasks = services.list_tasks(current_user)
     pending = len([task for task in tasks if not task.done])
-    return f"{pending} de {len(tasks)}"
+    state = request.args.get("state", "pending")
+    if state == "done":
+        return f"{len(tasks) - pending} de {len(tasks)}"
+    if state == "all":
+        return f"{len(tasks)} de {len(tasks)}"
+    if state == "pending":
+        return f"{pending} de {len(tasks)}"
+    return "Estado no válido: usa pending, done o all.", 400
 
 
 @tasks_bp.route("/new", methods=["GET", "POST"])
