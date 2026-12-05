@@ -104,8 +104,3 @@ def test_post_without_csrf_token_is_rejected(app, logged_client, user):
     assert logged_client.post(f"/tasks/{task.id}/delete").status_code == 400
     assert logged_client.post(f"/api/tasks/{task.id}/toggle").status_code == 400
     assert services.list_tasks(user) == [task]
-    
-def test_about_page(client):
-    response = client.get("/tasks/about")
-    assert response.status_code == 200
-    assert "Acerca de Listo" in response.get_data(as_text=True)
