@@ -51,3 +51,7 @@ def delete(task_id):
     services.delete_task(task)
     flash("Tarea eliminada.", "info")
     return redirect(url_for("tasks.index"))
+
+@tasks_bp.route("/about")
+def about():
+    return "<h1>Acerca de Listo</h1><p>El proyecto base de ISIA.</p>"
