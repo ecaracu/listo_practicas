@@ -16,6 +16,7 @@
           {{ render_field(form.password) }}
           {{ render_field(form.confirm) }}
           {{ form.submit(class="btn btn-primary w-100") }}
+          {{ render_field(form.dni, maxlength=9) }}
         </form>
 
         <p class="text-center text-muted mt-4 mb-0">
