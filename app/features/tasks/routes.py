@@ -14,6 +14,7 @@ def index():
         "tasks/index.html", tasks=tasks, pending=pending, done=len(tasks) - pending
     )
 
+
 @tasks_bp.route("/stats")
 @login_required
 def stats():
@@ -23,6 +24,7 @@ def stats():
         stats=services.task_stats(current_user),
         pending_tasks=pending_tasks,
     )
+
 
 @tasks_bp.route("/new", methods=["GET", "POST"])
 @login_required

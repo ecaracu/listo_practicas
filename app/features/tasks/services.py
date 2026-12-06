@@ -20,6 +20,7 @@ def list_tasks(user):
     )
     return db.session.scalars(query).all()
 
+
 def task_stats(user):
     tasks = list_tasks(user)
     done = len([t for t in tasks if t.done])
@@ -30,6 +31,7 @@ def task_stats(user):
         "pending": len(tasks) - done,
         "percent": percent,
     }
+
 
 def get_task(user, task_id):
     """Una tarea concreta del usuario, o None si no existe o pertenece a otra persona."""

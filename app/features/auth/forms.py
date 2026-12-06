@@ -1,7 +1,7 @@
+import re
+
 from flask_wtf import FlaskForm
 from wtforms import BooleanField, EmailField, PasswordField, StringField, SubmitField
-from wtforms.validators import DataRequired, Email, EqualTo, Length
-import re
 from wtforms.validators import DataRequired, Email, EqualTo, Length, ValidationError
 
 DNI_LETTERS = "TRWAGMYFPDXBNJZSQVHLCKE"
@@ -23,6 +23,7 @@ class RegisterForm(FlaskForm):
     )
     submit = SubmitField("Crear cuenta")
     dni = StringField("DNI", validators=[DataRequired()])
+
     def validate_dni(self, field):
         dni = field.data.strip()
         if not re.fullmatch(r"[0-9]{8}[A-Z]", dni):

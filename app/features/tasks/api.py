@@ -28,3 +28,9 @@ def toggle(task_id):
 
     services.toggle_task(task)
     return jsonify(task.to_dict())
+
+
+@tasks_api_bp.route("/stats")  # GET /api/tasks/stats
+@login_required
+def stats():
+    return jsonify(services.task_stats(current_user))
